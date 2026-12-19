@@ -1,0 +1,38 @@
+
+<div class="photo-card" (click)="openPhoto()">
+
+  <div class="image-container">
+
+    @if (loading) {
+      <div class="placeholder">
+        Loading...
+      </div>
+    }
+
+    @if (error) {
+      <div class="placeholder error">
+        Image unavailable
+      </div>
+    }
+
+    @if (thumbnailUrl) {
+      <img
+        [src]="thumbnailUrl"
+        [alt]="photo.fileName"
+        loading="lazy"
+      />
+    }
+
+  </div>
+
+  <div class="photo-info">
+    <div class="file-name" [title]="photo.fileName">
+      {{ photo.fileName }}
+    </div>
+
+    <div class="photo-date">
+      {{ photo.createdAt | date:'dd MMM yyyy' }}
+    </div>
+  </div>
+
+</div>

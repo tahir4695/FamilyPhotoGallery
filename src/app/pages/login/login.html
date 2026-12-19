@@ -1,0 +1,71 @@
+<div class="login-container">
+
+  <div class="login-card">
+
+    <div class="brand">
+      <div class="brand-icon">✦</div>
+      <h1>Family Moments</h1>
+      <p>Your memories, all in one place.</p>
+    </div>
+
+    <div class="login-heading">
+      <h2>Welcome back</h2>
+      <p>Sign in to explore your family photos.</p>
+    </div>
+
+    <form (ngSubmit)="onLogin()" #loginForm="ngForm">
+
+      <div class="form-group">
+        <label for="username">Username</label>
+
+        <input
+          id="username"
+          type="text"
+          name="username"
+          [(ngModel)]="username"
+          placeholder="Enter your username"
+          autocomplete="username"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+
+        <input
+          id="password"
+          type="password"
+          name="password"
+          [(ngModel)]="password"
+          placeholder="Enter your password"
+          autocomplete="current-password"
+          required
+        />
+      </div>
+
+      @if (errorMessage) {
+        <div class="error-message">
+          {{ errorMessage }}
+        </div>
+      }
+
+      <button
+        type="submit"
+        [disabled]="loading || !loginForm.valid"
+      >
+        @if (loading) {
+          Signing in...
+        } @else {
+          Sign in
+        }
+      </button>
+
+    </form>
+
+    <div class="footer">
+      Private access · Family memories
+    </div>
+
+  </div>
+
+</div>

@@ -1,0 +1,152 @@
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.gallery-container {
+  min-height: 100vh;
+  background: #101827;
+  color: #ffffff;
+}
+
+.navbar {
+  height: 70px;
+  padding: 0 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #263449;
+  background: #141f30;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.brand-icon {
+  width: 35px;
+  height: 35px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: #d7b98e;
+  color: #172033;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.photo-count {
+  font-size: 13px;
+  color: #aab5c5;
+}
+
+.logout-button,
+.refresh-button {
+  padding: 9px 16px;
+  border: 1px solid #344156;
+  border-radius: 8px;
+  background: transparent;
+  color: #ffffff;
+  cursor: pointer;
+
+  &:hover {
+    background: #263449;
+  }
+}
+
+.gallery-content {
+  max-width: 1500px;
+  margin: auto;
+  padding: 45px 5%;
+}
+
+.gallery-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+
+  h1 {
+    margin: 0;
+    font-size: 30px;
+    font-weight: 600;
+  }
+
+  p {
+    margin-top: 9px;
+    color: #9ba9bc;
+    font-size: 14px;
+  }
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 22px;
+}
+
+.status-message,
+.empty-state {
+  padding: 80px 20px;
+  text-align: center;
+  color: #aab5c5;
+}
+
+.empty-icon {
+  font-size: 48px;
+  margin-bottom: 15px;
+}
+
+.empty-state h2 {
+  color: white;
+}
+
+.error-message {
+  padding: 20px;
+  text-align: center;
+  color: #ff9292;
+
+  button {
+    margin-left: 10px;
+    cursor: pointer;
+  }
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    padding: 0 18px;
+  }
+
+  .brand {
+    font-size: 15px;
+  }
+
+  .nav-actions {
+    gap: 10px;
+  }
+
+  .photo-count {
+    display: none;
+  }
+
+  .gallery-content {
+    padding: 30px 16px;
+  }
+
+  .gallery-heading h1 {
+    font-size: 23px;
+  }
+
+  .photo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+}

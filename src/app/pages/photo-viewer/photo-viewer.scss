@@ -1,0 +1,71 @@
+.viewer-container {
+  min-height: 100vh;
+  background: #0f172a;
+  color: white;
+}
+
+.viewer-header {
+  padding: 20px 30px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.viewer-header button,
+.viewer-controls button {
+  background: #1e293b;
+  color: white;
+  border: 1px solid #334155;
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.viewer-header button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.download-error {
+  color: #ff9292;
+}
+
+.viewer-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  min-height: 75vh;
+}
+
+.viewer-controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.viewer-image-viewport {
+  width: 100%;
+  max-height: 80vh;
+  overflow: auto;
+  display: grid;
+  place-items: center;
+
+  img {
+    display: block;
+    max-width: 100%;
+    max-height: 80vh;
+    object-fit: contain;
+    border-radius: 8px;
+  }
+}
+
+.viewer-image-viewport.native-size {
+  display: block;
+
+  img {
+    max-width: none;
+    max-height: none;
+  }
+}

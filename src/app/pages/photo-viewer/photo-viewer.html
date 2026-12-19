@@ -1,0 +1,52 @@
+<div class="viewer-container">
+
+  <header class="viewer-header">
+    <button (click)="goBack()">← Back to gallery</button>
+    @if (photoId !== null) {
+      <button
+        class="download-button"
+        type="button"
+        [disabled]="downloading"
+        (click)="downloadOriginal()"
+      >
+        {{ downloading ? 'Downloading…' : 'Download original' }}
+      </button>
+    }
+  </header>
+
+  <main class="viewer-content">
+
+    @if (loading) {
+      <p>Loading original photo...</p>
+    }
+
+    @if (error) {
+      <p>Unable to load this photo.</p>
+    }
+
+    @if (downloadError) {
+      <p class="download-error" role="alert">{{ downloadError }}</p>
+    }
+
+    @if (imageUrl) {
+      <div class="viewer-controls">
+        @if (imageWidth > 0 && imageHeight > 0) {
+          <span>{{ imageWidth }} × {{ imageHeight }} px</span>
+        }
+        <button type="button" (click)="toggleNativeSize()">
+          {{ nativeSize ? 'Fit to screen' : 'View at 100%' }}
+        </button>
+      </div>
+
+      <div class="viewer-image-viewport" [class.native-size]="nativeSize">
+        <img
+          [src]="imageUrl"
+          alt="Original photo"
+          (load)="setImageDimensions($event)"
+        />
+      </div>
+    }
+
+  </main>
+
+</div>

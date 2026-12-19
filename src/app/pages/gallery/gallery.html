@@ -1,0 +1,66 @@
+<div class="gallery-container">
+
+  <header class="navbar">
+
+    <div class="brand">
+      <span class="brand-icon">✦</span>
+      <span>Family Moments</span>
+    </div>
+
+    <div class="nav-actions">
+      <span class="photo-count">
+        {{ photos.length }} Photos
+      </span>
+
+      <button class="logout-button" (click)="logout()">
+        Logout
+      </button>
+    </div>
+
+  </header>
+
+  <main class="gallery-content">
+
+    <div class="gallery-heading">
+      <div>
+        <h1>Your memories</h1>
+        <p>All your family moments, in one place.</p>
+      </div>
+
+      <button class="refresh-button" (click)="loadPhotos()">
+        ↻ Refresh
+      </button>
+    </div>
+
+    @if (loading) {
+      <div class="status-message">
+        Loading your photos...
+      </div>
+    }
+
+    @if (errorMessage) {
+      <div class="error-message">
+        {{ errorMessage }}
+        <button (click)="loadPhotos()">Try again</button>
+      </div>
+    }
+
+    @if (!loading && !errorMessage) {
+      @if (photos.length === 0) {
+        <div class="empty-state">
+          <div class="empty-icon">▧</div>
+          <h2>No photos found</h2>
+          <p>Your photo collection is currently empty.</p>
+        </div>
+      } @else {
+        <section class="photo-grid">
+          @for (photo of photos; track photo.id) {
+            <app-photo-card [photo]="photo"></app-photo-card>
+          }
+        </section>
+      }
+    }
+
+  </main>
+
+</div>
